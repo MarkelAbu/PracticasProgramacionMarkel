@@ -48,18 +48,20 @@ public static void menu() {
 
     do {
         try {
-            System.out.println("" +
-                    "===== MENU =====\n" +
-                    "1) Visualizar valores max/min\n" +
-                    "2) Buscar numero\n" +
-                    "3) Buscar y borrar numero\n" +
-                    "4) De ArrayList a Array\n" +
-                    "5) Mostrar cantidad de elementos\n" +
-                    "6) Insertar elemento al final\n" +
-                    "7) Insertar nuevo elemento\n" +
-                    "8) Borrar elemento\n" +
-                    "9) Calcular suma y media aritmetica\n" +
-                    "10) Fin");
+            System.out.println("""
+                    ===== == MENU == =====
+                    1) Visualizar valores max/min
+                    2) Buscar numero
+                    3) Buscar y borrar numero
+                    4) De ArrayList a Array
+                    5) Mostrar cantidad de elementos
+                    6) Insertar elemento al final
+                    7) Insertar nuevo elemento
+                    8) Borrar elemento
+                    9) Calcular suma y media aritmetica
+                    10) Fin
+                    ===== == ==== == =====
+                    """);
             seleccion = sc.nextInt();
             sc.nextLine();
 
@@ -71,8 +73,8 @@ public static void menu() {
                 case 5 -> mostrarCantidad();
                 case 6 -> insertarAlFinal();
                 case 7 -> insertarNuevoElemento();
-                //case 8 -> borrarElemento();
-                //case 9 -> calcularCosas();
+                case 8 -> borrarElemento();
+                case 9 -> calcularCosas();
                 case 10 -> System.out.println("Agur!");
                 default -> System.out.println("Seleccion no valida");
             }
@@ -184,7 +186,7 @@ public static void insertarNuevoElemento() {
         sc.nextLine();
         posicion = posicion-1;
     } catch (NumberFormatException e) {
-        System.out.println("Formato incorrecto. Elemento to añadido.");
+        System.out.println("Formato incorrecto. Elemento no añadido.");
     }
 
     if (posicion <= lista.size()) {
@@ -196,5 +198,35 @@ public static void insertarNuevoElemento() {
     } else {
         System.out.println("Elemento no añadido");
     }
+
+}
+
+public static void borrarElemento() {
+
+    int seleccion = 0;
+
+    try {
+        System.out.println("Introduce la posición del elemento que quieres eliminar:");
+        seleccion = sc.nextInt();
+        sc.nextLine();
+        seleccion = seleccion-1;
+    } catch (NumberFormatException e) {
+        System.out.println("Valor incorrecto: " + e.getMessage());
+    }
+
+    lista.remove(seleccion);
+    System.out.println("Elemento eliminado correctamente");
+
+}
+
+public static void calcularCosas() {
+
+    double suma = 0;
+
+    for (int i = 0; i < lista.size(); i++) {
+        suma = suma + lista.get(i);
+    }
+
+    System.out.println("Suma total: " + suma);
 
 }
